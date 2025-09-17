@@ -14,26 +14,26 @@ let gameState = 'playing'; // 'playing', 'won', 'lost'
 let gameMessage = '';
 
 // Arrays do jogo
-let terrain = []; // 0: ar, 1: terra, 2: rocha
-let water = [];   // Quantidade de água (0-1)
-let newWater = []; // Buffer para a próxima iteração da água
+let terrain = []; 
+let water = [];   
+let newWater = []; 
 let heatPoints = [];
 let coldPoints = [];
 let waterSource = { x: 0, y: 0 };
-let waterDestination = { x: 0, y: 0, width: 1, height: 1 }; // Adicionado width e height
+let waterDestination = { x: 0, y: 0, width: 1, height: 1 }; 
 
 // Configurações dos níveis
 const levels = {
     1: {
         name: "Nível 1 - Tutorial",
         source: { x: 10, y: 5 },
-        destination: { x: 80, y: 60, width: 5, height: 5 }, // Ponto de vitória maior e melhor posicionado
+        destination: { x: 80, y: 60, width: 5, height: 5 }, 
         heatPoints: [
-            { x: 30, y: 35, width: 4, height: 4 }, // Obstáculo maior
-            { x: 60, y: 40, width: 4, height: 4 }  // Obstáculo maior
+            { x: 30, y: 35, width: 4, height: 4 }, 
+            { x: 60, y: 40, width: 4, height: 4 }  
         ],
         coldPoints: [
-            { x: 45, y: 20, width: 4, height: 4 }   // Obstáculo maior
+            { x: 45, y: 20, width: 4, height: 4 }  
         ],
         solidRocks: [
             { x: 20, y: 30, width: 5, height: 10 },
@@ -41,7 +41,7 @@ const levels = {
         ]
     },
     2: {
-        name: "Nível 2 - Intermediário",
+        name: "Nível 2",
         source: { x: 5, y: 10 },
         destination: { x: 85, y: 55, width: 6, height: 6 },
         heatPoints: [
@@ -60,7 +60,7 @@ const levels = {
         ]
     },
     3: {
-        name: "Nível 3 - Avançado",
+        name: "Nível 3",
         source: { x: 8, y: 8 },
         destination: { x: 80, y: 60, width: 7, height: 7 },
         heatPoints: [
@@ -95,7 +95,7 @@ function initializeLevel(levelNum) {
         water[y] = [];
         newWater[y] = [];
         for (let x = 0; x < TERRAIN_WIDTH; x++) {
-            terrain[y][x] = (y > TERRAIN_HEIGHT / 2) ? 1 : 0; // Metade inferior é terra
+            terrain[y][x] = (y > TERRAIN_HEIGHT / 2,5) ? 1 : 0; // Metade inferior é terra
             water[y][x] = 0;
             newWater[y][x] = 0;
         }
